@@ -1,0 +1,33 @@
+*.class
+*.log
+*.jar
+*.war
+*.ear
+*.nar
+
+# Kotlin
+.kotlin/
+build/
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# Android
+local.properties
+.idea/
+*.iml
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# iOS
+iosApp/Pods/
+iosApp/build/
+*.xcuserstate
+
+# Desktop
+out/

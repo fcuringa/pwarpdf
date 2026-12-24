@@ -1,97 +1,121 @@
 # PwarPdf
 
-**Private, local-first, open-source PDF utility for iOS and Android.**
+**Private, local-first PDF tools for Android, iOS, and Desktop.**
 
-Your documents never leave your device. No accounts. No cloud. No tracking.
+PwarPdf processes documents on the current device. It has no accounts, cloud sync, analytics, or document-upload service. Sharing and export happen only when you choose them.
 
-Built with [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/) — one Kotlin codebase for iOS, Android, and Desktop.
+Built with Kotlin and Compose Multiplatform, with native PDF, scanning, OCR, sharing, and billing integrations where required.
 
 ## Features
 
-- 📄 **Scan** — Document scanning with auto edge detection
-- 🔗 **Merge** — Combine multiple PDFs into one
-- ✂️ **Split** — Extract pages into separate files
-- 🗜️ **Compress** — Reduce PDF file size
-- 🔄 **Convert** — PDF to Word, JPG, PNG and back
-- ✍️ **Sign & Fill** — Add signatures and fill forms
-- 🔐 **Protect** — Password and encrypt PDFs
-- ▮ **Redact** — Permanently remove sensitive information
-- 📐 **Organize** — Rotate, reorder, delete pages
+- Document import, multi-page scanning, image-to-PDF conversion, and scan filters
+- On-device OCR fallback for pages without embedded text
+- Merge, split, compress, and PDF-to-Word/JPG/PNG conversion
+- Signatures and AcroForm filling
+- Real PDF password protection and encryption
+- Permanent redaction by rasterizing affected pages, removing covered content rather than hiding it with a reversible overlay
+- Page rotation, reordering, and deletion
+- Password-aware page rendering, zooming, navigation, and in-document search
+- Local library persistence, favorites, folders, filtering, full-text search, and page deep links
+- Native export/share sheets, cache measurement and clearing, and CSV library export
+- Adaptive Material/Cupertino UI, dark mode, onboarding, and three-page first-run flow
+- Google Play Billing and StoreKit purchase/restore flows for the `pwarpdf_pro` product
 
-## Privacy
+## Platform implementation
 
-- All processing happens **on-device**
-- **No network permission** requested
-- **No analytics** or crash reporting
-- **Open source** (Apache 2.0) — audit the code yourself
+| Platform | PDF engine | Scanning and OCR | Native services |
+| --- | --- | --- | --- |
+| Android | PDFBox-Android | ML Kit document scanner and text recognition | SAF, FileProvider, Play Billing |
+| iOS | PDFKit | VisionKit document camera and Vision text recognition | UIKit pickers/sharing, StoreKit |
+| Desktop | Apache PDFBox | Bundled Tesseract OCR, English language data | Swing file pickers, desktop export/open |
 
-## Tech Stack
+Desktop scanning imports existing PNG/JPEG images; live camera capture is provided on Android and iOS. Desktop OCR language data is bundled, so recognition also works offline.
 
-| Layer | Technology |
-|-------|-----------|
-| UI Framework | Compose Multiplatform 1.8+ |
-| Language | Kotlin 2.1+ |
-| iOS Adaptive UI | [compose-cupertino](https://github.com/alexzhirkevich/compose-cupertino) |
-| PDF Rendering | [pdfmp](https://github.com/dshatz/pdfmp) (libpdfium) |
-| Navigation | Jetpack Navigation Compose |
-| License | Apache 2.0 |
+## Privacy and security
 
-## Project Structure
+- All PDF processing and OCR run locally. No document contents are sent to a server.
+- The Android manifest does not request `android.permission.INTERNET`; dependency-contributed Internet/network-state permissions are removed during manifest merging, and CI checks the final APK. Camera access is only for scanning.
+- Android backup and cleartext traffic are disabled.
+- No analytics, crash reporting, advertising, or cloud synchronization is included.
+- Redaction flattens affected pages into images so covered text is no longer present in the output.
+- Password protection uses the platform PDF engine's real encryption support.
+- Store purchases use the platform billing provider; billing does not include document contents.
 
-```
+## Project structure
+
+```text
 PwarPdf/
 ├── composeApp/
 │   └── src/
-│       ├── commonMain/          # Shared Kotlin code
-│       │   └── kotlin/app/privatepdf/
-│       │       ├── App.kt
-│       │       ├── theme/        # Adaptive color system
-│       │       ├── ui/           # Screens (home, tools, viewer, scan)
-│       │       ├── data/         # Repository interface & models
-│       │       └── navigation/   # Nav graph
-│       ├── androidMain/          # Android entry point
-│       ├── iosMain/              # iOS entry point
-│       └── desktopMain/          # Desktop entry point
-├── gradle/
-│   └── libs.versions.toml       # Dependency versions
-└── iosApp/                       # Xcode project (to be generated)
+│       ├── commonMain/       # Shared UI, navigation, models, repository, settings
+│       ├── commonTest/       # Cross-platform parsing tests
+│       ├── androidMain/      # PDFBox-Android, ML Kit, SAF, Play Billing
+│       ├── iosMain/          # PDFKit, Vision/VisionKit, UIKit, StoreKit
+│       ├── desktopMain/      # PDFBox, Tesseract OCR, Swing/Desktop integration
+│       └── desktopTest/      # Real-file engine, repository, OCR, and storage tests
+├── iosApp/                   # SwiftUI entry point and shared Xcode scheme
+├── gradle/                   # Version catalog and Gradle wrapper
+├── docs/ARCHITECTURE.md      # Current implementation architecture
+└── .github/workflows/ci.yml  # Desktop, Android, and macOS/iOS CI
 ```
 
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
-- JDK 17+
-- Android Studio (for Android target)
-- Xcode 16+ (for iOS target, macOS only)
+- JDK 17
+- Android SDK 35 and build-tools 35.0.0 for Android
+- Xcode 16 and an Apple-Silicon Mac for the current iOS ARM64 device/simulator targets
+- iOS 16 or newer for VisionKit document scanning
 
-### Build
+### Android
 
 ```bash
-# Android
 ./gradlew :composeApp:assembleDebug
-
-# Desktop
-./gradlew :composeApp:run
-
-# iOS (macOS only)
-./gradlew :composeApp:linkDebugFrameworkIosArm64
+./gradlew :composeApp:testDebugUnitTest :composeApp:lintDebug
 ```
 
-## Roadmap
+### Desktop
 
-- [x] Project scaffold & navigation
-- [x] Home screen with file library UI
-- [x] Tools grid screen
-- [ ] PDF viewer with annotation toolbar
-- [ ] Document scanning (camera + edge detection)
-- [ ] Platform-specific PdfRepository implementations
-- [ ] Merge / Split / Compress implementations
-- [ ] Cupertino adaptive theme for iOS
-- [ ] Sign & Fill workflow
-- [ ] Protect / Encrypt implementation
-- [ ] App Store & Google Play release
+```bash
+./gradlew :composeApp:run
+./gradlew :composeApp:desktopTest
+./gradlew :composeApp:packageDistributionForCurrentOS
+```
+
+### iOS
+
+Open `iosApp/iosApp.xcodeproj` in Xcode and run the shared `iosApp` scheme. The first build phase invokes the Gradle wrapper to build the correct framework for the active SDK, and the final phase embeds `ComposeApp.framework`.
+
+The equivalent command-line build is:
+
+```bash
+./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64
+xcodebuild \
+  -project iosApp/iosApp.xcodeproj \
+  -scheme iosApp \
+  -configuration Debug \
+  -sdk iphonesimulator \
+  -destination 'generic/platform=iOS Simulator' \
+  SKIP_KOTLIN_BUILD=YES \
+  CODE_SIGNING_ALLOWED=NO \
+  build
+```
+
+Device and App Store builds require your normal Apple signing configuration. Store purchases also require `pwarpdf_pro` to be configured in App Store Connect or Google Play Console.
+
+## Verification and CI
+
+The CI workflow runs three independent jobs:
+
+- Ubuntu: real-file Desktop tests and native package generation
+- Ubuntu: Android debug assembly, unit tests, and lint
+- Apple-Silicon macOS: iOS ARM64 compilation, device/simulator framework linking, and unsigned Xcode builds
+
+No CI job publishes artifacts, deploys the app, or requires signing secrets.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for implementation details and [docs/PLAN.md](docs/PLAN.md) for the original product decision log.
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE) for details.
+Apache License 2.0. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

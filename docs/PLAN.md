@@ -1,10 +1,10 @@
 # PwarPdf — Project Plan & Decision Log
 
 > **Last updated:** 2026-12-24
-> **Status:** Scaffold complete, ready for feature development
+> **Status:** Implemented; see [ARCHITECTURE.md](ARCHITECTURE.md) for the current code
 > **Repo:** [github.com/fcuringa/PwarPdf](https://github.com/fcuringa/PwarPdf)
 
-This document captures every decision made during project planning. Read this first before writing any code.
+This document captures the original product and technology decisions. Library proposals, scaffold inventory, and unchecked next steps below are historical when they differ from `ARCHITECTURE.md`; the current implementation uses PDFBox/PDFKit, ML Kit/Vision/Tesseract, native platform services, and the CI workflow described there.
 
 ---
 
@@ -212,7 +212,7 @@ Developer does not own a Mac. iOS development workflow:
 
 ---
 
-## 5. Current State of the Codebase
+## 5. Original Scaffold State (Historical)
 
 ### 5.1 What Exists (Pushed to Repo)
 
@@ -315,7 +315,7 @@ PwarPdf/
 
 ---
 
-## 7. Immediate Next Steps
+## 7. Original Next Steps (Historical)
 
 When resuming development, follow this order:
 

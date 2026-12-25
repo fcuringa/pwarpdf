@@ -65,7 +65,7 @@ PwarPdf/
 
 - JDK 17
 - Android SDK 35 and build-tools 35.0.0 for Android
-- Xcode 16 and an Apple-Silicon Mac for the current iOS ARM64 device/simulator targets
+- Xcode 16 on an Intel or Apple-Silicon Mac (`iosX64` and `iosSimulatorArm64`, respectively)
 - iOS 16 or newer for VisionKit document scanning
 
 ### Android
@@ -102,6 +102,8 @@ xcodebuild \
   build
 ```
 
+On an Intel Mac, replace `IosSimulatorArm64` with `IosX64` in the Gradle command. The Xcode build phase selects the correct simulator framework automatically on both architectures.
+
 Device and App Store builds require your normal Apple signing configuration. Store purchases also require `pwarpdf_pro` to be configured in App Store Connect or Google Play Console.
 
 ## Verification and CI
@@ -110,7 +112,7 @@ The CI workflow runs three independent jobs:
 
 - Ubuntu: real-file Desktop tests and native package generation
 - Ubuntu: Android debug assembly, unit tests, and lint
-- Apple-Silicon macOS: iOS ARM64 compilation, device/simulator framework linking, and unsigned Xcode builds
+- Intel macOS: iOS target compilation, device/simulator framework linking, and unsigned Xcode builds
 
 No CI job publishes artifacts, deploys the app, or requires signing secrets.
 

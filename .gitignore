@@ -25,6 +25,7 @@ captures/
 .cxx/
 
 # iOS
+iosApp/.kotlin/
 iosApp/Pods/
 iosApp/build/
 *.xcuserstate

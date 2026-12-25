@@ -1,6 +1,6 @@
 # PwarPdf implementation architecture
 
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 **Status:** Full local-first feature implementation with Desktop, Android, and iOS CI
 
 This document describes the current code. `PLAN.md` is the original product and technology decision log; proposed libraries and unchecked next steps there are historical when they differ from this document.
@@ -55,7 +55,7 @@ Desktop has no live camera integration; its scan action imports existing images.
 - `MainViewController.kt` hosts Compose and records the presenter used by UIKit flows.
 - Document pickers, export, sharing, scanning, and external links use native UIKit/VisionKit APIs.
 - StoreKit loads `pwarpdf_pro`, processes purchase/restore transactions, and finishes observed transactions.
-- `iosApp` contains the SwiftUI entry point, camera usage description, shared scheme, and Xcode build phases that compile and embed the dynamic `ComposeApp.framework`.
+- `iosApp` contains the SwiftUI entry point, camera usage description, shared scheme, and Xcode build phases that compile and embed the dynamic `ComposeApp.framework`. Device builds use `iosArm64`; simulator builds select `iosX64` on Intel and `iosSimulatorArm64` on Apple Silicon.
 
 ### Desktop
 
@@ -70,6 +70,6 @@ Desktop has no live camera integration; its scan action imports existing images.
 - DOCX tests read every ZIP entry, verify stored entries and CRC-checked content, XML escaping, ordering, and page breaks.
 - Repository tests cover persistence, search, folders, favorites, import/export/delete, settings restoration, and daily conversion limits.
 - Storage tests verify recursive cache measurement and cache-only deletion.
-- CI runs Desktop tests/packaging, Android assembly/tests/lint, and macOS iOS framework/Xcode builds.
+- CI runs Desktop tests/packaging, Android assembly/tests/lint, and Intel macOS iOS framework/Xcode builds without duplicate push/PR runs or automatic cancellation.
 
-Final Apple framework linking and Xcode validation require macOS. Linux verification compiles the iOS Kotlin klib but does not claim to validate Apple linking or signing.
+Final Apple framework linking and Xcode validation require macOS. Linux verification compiles the iOS Kotlin klibs but does not claim to validate Apple linking or signing.

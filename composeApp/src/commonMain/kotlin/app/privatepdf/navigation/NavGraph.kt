@@ -148,14 +148,14 @@ fun NavGraph(
             ),
         ) { entry ->
             ViewerScreen(
-                documentId = entry.arguments?.getString("docId").orEmpty(),
+                documentId = entry.arguments?.read { getStringOrNull("docId") }.orEmpty(),
                 repository = dependencies.repository,
                 actions = dependencies.actions,
                 onBack = { navController.popBackStack() },
                 onOpenTool = { toolId, documentId ->
                     navController.navigate("tool/$toolId?docId=$documentId")
                 },
-                initialPage = entry.arguments?.getInt("page") ?: 0,
+                initialPage = entry.arguments?.read { getIntOrNull("page") } ?: 0,
             )
         }
         composable(
@@ -170,7 +170,7 @@ fun NavGraph(
             ),
         ) { entry ->
             ToolFlowScreen(
-                toolId = entry.arguments?.getString("toolId").orEmpty(),
+                toolId = entry.arguments?.read { getStringOrNull("toolId") }.orEmpty(),
                 documents = documents,
                 repository = dependencies.repository,
                 actions = dependencies.actions,
@@ -178,7 +178,7 @@ fun NavGraph(
                 settingsRepository = dependencies.settings,
                 onBack = { navController.popBackStack() },
                 onOpenDocument = { openDocument(it) },
-                initialDocumentId = entry.arguments?.getString("docId"),
+                initialDocumentId = entry.arguments?.read { getStringOrNull("docId") },
             )
         }
     }

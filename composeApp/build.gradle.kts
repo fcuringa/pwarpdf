@@ -50,6 +50,7 @@ kotlin {
             implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)
             implementation(libs.navigation.compose)
+            implementation(libs.lifecycle.runtime.compose)
             implementation(libs.compose.cupertino)
             implementation(libs.compose.cupertino.adaptive)
             implementation(libs.kotlinx.coroutines.core)

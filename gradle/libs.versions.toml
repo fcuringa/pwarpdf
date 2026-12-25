@@ -1,31 +1,49 @@
 [versions]
-kotlin = "2.1.0"
-composeMultiplatform = "1.8.0"
+kotlin = "2.2.21"
+composeMultiplatform = "1.9.3"
 android-compileSdk = "35"
 android-minSdk = "24"
 android-targetSdk = "35"
-androidx-activityCompose = "1.10.0"
-androidx-coreKtx = "1.15.0"
-navigationCompose = "2.8.0-alpha10"
-kotlinx-coroutines = "1.10.1"
-kotlinx-datetime = "0.6.1"
-compose-cupertino = "0.4.0"
-pdfmp = "1.0.0"
-agp = "8.7.0"
+androidx-activityCompose = "1.10.1"
+androidx-coreKtx = "1.16.0"
+navigationCompose = "2.9.1"
+lifecycleRuntimeCompose = "2.9.6"
+kotlinx-coroutines = "1.10.2"
+kotlinx-datetime = "0.7.1"
+kotlinx-serialization = "1.9.0"
+okio = "3.16.0"
+compose-cupertino = "2.3.1"
+pdfbox = "2.0.35"
+tesseract = "5.5.3-1.5.14"
+pdfbox-android = "2.0.27.0"
+mlkit-document-scanner = "16.0.0"
+mlkit-text-recognition = "16.0.1"
+billing = "7.1.1"
+agp = "8.13.2"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-coreKtx" }
 navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycleRuntimeCompose" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
-compose-cupertino = { module = "io.github.alexzhirkevich:cupertino", version.ref = "compose-cupertino" }
-compose-cupertino-adaptive = { module = "io.github.alexzhirkevich:cupertino-adaptive", version.ref = "compose-cupertino" }
-pdfmp = { module = "io.github.dshatz:pdfmp", version.ref = "pdfmp" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
+compose-cupertino = { module = "io.github.schott12521:cupertino", version.ref = "compose-cupertino" }
+compose-cupertino-adaptive = { module = "io.github.schott12521:cupertino-adaptive", version.ref = "compose-cupertino" }
+pdfbox = { module = "org.apache.pdfbox:pdfbox", version.ref = "pdfbox" }
+tesseract = { module = "org.bytedeco:tesseract-platform", version.ref = "tesseract" }
+pdfbox-android = { module = "com.tom-roush:pdfbox-android", version.ref = "pdfbox-android" }
+mlkit-document-scanner = { module = "com.google.android.gms:play-services-mlkit-document-scanner", version.ref = "mlkit-document-scanner" }
+mlkit-text-recognition = { module = "com.google.mlkit:text-recognition", version.ref = "mlkit-text-recognition" }
+billing = { module = "com.android.billingclient:billing", version.ref = "billing" }
 
 [plugins]
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

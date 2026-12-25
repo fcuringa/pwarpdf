@@ -65,19 +65,28 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Compile and link Kotlin frameworks
+      - name: Configure Gradle memory for native linking
+        run: printf '%s\n' 'org.gradle.jvmargs=-Xmx3072M -Dfile.encoding=UTF-8' >> "$GRADLE_USER_HOME/gradle.properties"
+      - name: Compile Kotlin iOS targets
+        timeout-minutes: 20
         run: >-
           ./gradlew :composeApp:compileKotlinIosArm64 :composeApp:compileKotlinIosX64
-          :composeApp:compileKotlinIosSimulatorArm64 :composeApp:linkDebugFrameworkIosArm64
-          :composeApp:linkDebugFrameworkIosX64 :composeApp:linkDebugFrameworkIosSimulatorArm64
-          --no-daemon --console=plain
+          :composeApp:compileKotlinIosSimulatorArm64 --no-daemon --console=plain
+      - name: Link iOS device framework
+        timeout-minutes: 10
+        run: ./gradlew :composeApp:linkDebugFrameworkIosArm64 --no-daemon --console=plain
+      - name: Link Intel iOS simulator framework
+        timeout-minutes: 10
+        run: ./gradlew :composeApp:linkDebugFrameworkIosX64 --no-daemon --console=plain
       - name: Build iOS simulator app
+        timeout-minutes: 10
         run: >-
           xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug
           -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
           -derivedDataPath "$RUNNER_TEMP/ios-simulator"
           SKIP_KOTLIN_BUILD=YES CODE_SIGNING_ALLOWED=NO build
       - name: Build iOS device app
+        timeout-minutes: 10
         run: >-
           xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug
           -sdk iphoneos -destination 'generic/platform=iOS'

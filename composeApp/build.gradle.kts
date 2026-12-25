@@ -85,6 +85,12 @@ kotlin {
         desktopTest.dependencies {
             implementation(libs.pdfbox)
         }
+
+        matching { it.name == "iosMain" }.configureEach {
+            dependencies {
+                implementation(project(":document-kit"))
+            }
+        }
     }
 }
 

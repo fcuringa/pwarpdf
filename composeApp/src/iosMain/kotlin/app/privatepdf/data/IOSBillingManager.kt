@@ -12,14 +12,11 @@ import platform.StoreKit.SKProductsRequest
 import platform.StoreKit.SKProductsRequestDelegateProtocol
 import platform.StoreKit.SKProductsResponse
 import platform.StoreKit.SKRequest
-import platform.UIKit.UIViewController
 import platform.darwin.NSObject
 import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 
-class IOSBillingManager(
-    private val presenter: UIViewController,
-) {
+class IOSBillingManager {
     private var productsDelegate: Any? = null
     private var transactionObserver: SKPaymentTransactionObserverProtocol? = null
 

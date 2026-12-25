@@ -78,7 +78,7 @@ actual fun platformAppPaths(): AppPaths {
 
 @Composable
 actual fun rememberPlatformActions(): PlatformActions {
-    val host = LocalIOSPresentationHost.current
+    val host = IOSDocumentKitHost.host
     return remember(host) { IOSPlatformActions(host) }
 }
 

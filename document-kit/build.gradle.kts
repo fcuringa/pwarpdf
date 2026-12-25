@@ -10,11 +10,6 @@ kotlin {
     iosSimulatorArm64()
 
     sourceSets {
-        val commonMain by getting
-        val commonTest by getting
-        val iosMain by getting
-        val iosTest by getting
-
         commonMain.dependencies {
             implementation(compose.runtime)
             implementation(compose.foundation)
@@ -25,12 +20,6 @@ kotlin {
         commonTest.dependencies {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.test)
-        }
-
-        iosMain.dependencies {
-        }
-
-        iosTest.dependencies {
         }
     }
 }

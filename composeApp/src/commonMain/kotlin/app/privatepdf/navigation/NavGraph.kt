@@ -18,6 +18,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.savedstate.read
 import app.privatepdf.data.AppDependencies
 import app.privatepdf.data.AppSettings
 import app.privatepdf.data.DocumentLayout

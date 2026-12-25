@@ -71,7 +71,9 @@ jobs:
         timeout-minutes: 20
         run: >-
           ./gradlew :composeApp:compileKotlinIosArm64 :composeApp:compileKotlinIosX64
-          :composeApp:compileKotlinIosSimulatorArm64 --no-daemon --console=plain
+          :composeApp:compileKotlinIosSimulatorArm64
+          :document-kit:compileKotlinIosArm64 :document-kit:compileKotlinIosX64
+          :document-kit:compileKotlinIosSimulatorArm64 --no-daemon --console=plain
       - name: Link iOS device framework
         timeout-minutes: 30
         run: ./gradlew :composeApp:linkDebugFrameworkIosArm64 -Pkotlin.incremental.native=true --no-daemon --console=plain

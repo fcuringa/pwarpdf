@@ -1,8 +1,9 @@
 # PwarPdf — Project Plan & Decision Log
 
-> **Last updated:** 2026-12-24
+> **Last updated:** 2026-12-25
 > **Status:** Implemented; see [ARCHITECTURE.md](ARCHITECTURE.md) for the current code
 > **Repo:** [github.com/fcuringa/PwarPdf](https://github.com/fcuringa/PwarPdf)
+> **Active library proposal:** [PwarDocKit Implementation Plan](DOCUMENT_KIT_PLAN.md), a separate `:document-kit` module. Proposed; implementation has not started.
 
 This document captures the original product and technology decisions. Library proposals, scaffold inventory, and unchecked next steps below are historical when they differ from `ARCHITECTURE.md`; the current implementation uses PDFBox/PDFKit, ML Kit/Vision/Tesseract, native platform services, and the CI workflow described there.
 
@@ -313,6 +314,14 @@ PwarPdf/
 **Decision:** Do NOT build AI features. Focus on mechanical PDF operations AI can't do.
 **Consequences:** Smaller total addressable market, but defensible niche. AI cannot merge, split, compress, scan, sign, or encrypt files.
 
+
+### ADR-007: Develop Document-Centric Native Components as a Separate Module
+**Date:** 2026-12-25
+**Status:** Accepted for phased implementation; implementation has not started
+**Context:** PwarPdf already contains reusable iOS document picking, export, sharing, and scanning code. Native PDF viewing and text input would benefit from the same reusable, standalone-ready approach. A generic UIKit wrapper would create excessive scope and maintenance.
+**Decision:** Develop a document-centric library as the separate :document-kit Gradle module in this repository. Start iOS-only and consume it from iosMain. Extract existing document flows first, then add a read-only PDFKit viewer and native text input. Add Android and Desktop targets only with real implementations. Follow [DOCUMENT_KIT_PLAN.md](DOCUMENT_KIT_PLAN.md) for scope, APIs, integration, verification, and release gates.
+**Consequences:** The app gains a one-way dependency on a reusable module and must maintain its CI and public API. The module must not depend on app code. Standalone publication and Maven Central credentials require separate approval. The initial work does not change the app's PDF engine, OCR, billing, or storage architecture.
+
 ---
 
 ## 7. Original Next Steps (Historical)
@@ -333,6 +342,7 @@ When resuming development, follow this order:
 | Resource | URL |
 |----------|-----|
 | Repository | https://github.com/fcuringa/PwarPdf |
+| PwarDocKit implementation plan | [docs/DOCUMENT_KIT_PLAN.md](DOCUMENT_KIT_PLAN.md) |
 | Compose Multiplatform | https://www.jetbrains.com/lp/compose-multiplatform/ |
 | compose-cupertino | https://github.com/alexzhirkevich/compose-cupertino |
 | pdfmp | https://github.com/dshatz/pdfmp |

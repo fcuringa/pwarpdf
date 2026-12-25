@@ -56,6 +56,7 @@ PwarPdf/
 ├── iosApp/                   # SwiftUI entry point and shared Xcode scheme
 ├── gradle/                   # Version catalog and Gradle wrapper
 ├── docs/ARCHITECTURE.md      # Current implementation architecture
+├── docs/DOCUMENT_KIT_PLAN.md # Proposed document component library
 └── .github/workflows/ci.yml  # Desktop, Android, and macOS/iOS CI
 ```
 
@@ -116,7 +117,7 @@ The CI workflow runs three independent jobs:
 
 No CI job publishes artifacts, deploys the app, or requires signing secrets.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for implementation details and [docs/PLAN.md](docs/PLAN.md) for the original product decision log.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for implementation details, [docs/PLAN.md](docs/PLAN.md) for the original product decision log, and [docs/DOCUMENT_KIT_PLAN.md](docs/DOCUMENT_KIT_PLAN.md) for the proposed standalone document-component module.
 
 ## License
 
